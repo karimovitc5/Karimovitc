@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>کَهَرِيمُۆفِيتش</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+body { font-family: 'Arial', sans-serif; margin:0; padding:0; background-color:#111; color:#ccc; scroll-behavior:smooth; }
+.floating-text { position:absolute; font-size:5em; font-weight:bold; animation:float 20s linear infinite; pointer-events:none; user-select:none; z-index:0; background:linear-gradient(45deg,#ff0040,#00e1ff,#00ff62,#ffe600); -webkit-background-clip:text; -webkit-text-fill-color:transparent;}
+@keyframes float {0%{transform:translateY(100vh) translateX(0);}100%{transform:translateY(-10vh) translateX(100vw);}}
+header {background-color:#222;color:#fff;text-align:center;padding:40px 20px;font-size:2.5em;font-weight:bold;letter-spacing:2px;text-shadow:0 0 5px #fff;position:relative; z-index:1;}
+.tabs {display:flex; justify-content:center; flex-wrap:wrap; gap:20px; margin-top:30px; position:relative; z-index:1;}
+.tab {width:180px; height:180px; display:flex; flex-direction:column; justify-content:center; align-items:center; background:linear-gradient(145deg,#333,#111); border-radius:25px; cursor:pointer; box-shadow:10px 10px 25px #000,-10px -10px 25px #222; transition:all 0.3s; text-align:center; color:#fff; position:relative;}
+.tab:hover {transform:translateY(-8px) scale(1.05); box-shadow:0 0 35px #fff,0 0 50px #fff inset;}
+.tab i {font-size:2.5em; margin-bottom:10px;}
+section {max-width:800px; margin:40px auto; padding:25px; border-radius:20px; background:#222; box-shadow:10px 10px 25px #000, -10px -10px 25px #222; display:none; position:relative; z-index:1;}
+section.active { display:block; }
+input, select, textarea, button {width:100%; padding:12px; margin-bottom:12px; border-radius:10px; border:none; font-size:1em;}
+input, select, textarea {background-color:#222;color:#ccc; box-shadow: inset 5px 5px 10px #000, inset -5px -5px 10px #111;}
+button {background-color:#fff;color:#000; font-weight:bold; cursor:pointer; font-size:1.2em; padding:18px; border-radius:12px;}
+button:hover {background-color:#ccc; transform:scale(1.05);}
+label {color:#fff;}
+.form-footer {text-align:center;color:#aaa;margin-top:5px;}
+footer {text-align:center;padding:15px;color:#888;background-color:#111;}
+.products-grid {display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:20px;}
+.product-card {background:#111; border-radius:15px; padding:20px; text-align:center; box-shadow:5px 5px 15px #000, -5px -5px 15px #222; position:relative;}
+.product-card h3 {color:#fff; margin-bottom:10px;}
+.product-card p {font-size:0.9em; color:#bbb; margin-bottom:10px;}
+.product-card .price {color:gold; font-weight:bold; margin-bottom:5px;}
+.product-card .discountInfo {font-size:0.8em; color:#0f0; margin-top:5px;}
+.product-card button {width:auto; padding:10px 20px; margin-top:10px; cursor:pointer;}
+#promoPopup {position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); display:flex; justify-content:center; align-items:center; z-index:9999;}
+#promoPopupContent {background:#222; color:#fff; padding:30px; border-radius:20px; text-align:center; max-width:400px; width:90%; box-shadow:0 0 30px #fff;}
+#openGift {font-size:2em; padding:20px 40px; border:none; border-radius:50%; cursor:pointer; background:gold; color:#111;}
+#discountMsg {margin-top:20px; font-size:1.2em;}
+</style>
+</head>
+<body>
+
+<!-- الخلفية -->
+<div class="floating-text" style="top:5%; left:10%;">HTML</div>
+<div class="floating-text" style="top:20%; left:40%;">C++</div>
+<div class="floating-text" style="top:35%; left:70%;">Java</div>
+<div class="floating-text" style="top:50%; left:15%;">CSS</div>
+<div class="floating-text" style="top:65%; left:60%;">React</div>
+<div class="floating-text" style="top:80%; left:30%;">Python</div>
+
+<header>کَهَرِيمُۆفِيتش</header>
+
+<!-- التبويبات -->
+<div class="tabs">
+  <div class="tab" data-tab="register"><i class="fas fa-user-edit"></i><h2>التسجيل</h2></div>
+  <div class="tab" data-tab="products"><i class="fas fa-tags"></i><h2>منتجاتنا</h2></div>
+  <div class="tab" data-tab="options"><i class="fas fa-laptop-code"></i><h2>اختيارات</h2></div>
+  <div class="tab" data-tab="about"><i class="fas fa-info-circle"></i><h2>عنّي</h2></div>
+</div>
+
+<!-- التسجيل -->
+<section id="register" class="active">
+  <h2>التسجيل / الطلب</h2>
+  <form id="orderForm">
+    <input type="text" id="name" placeholder="الاسم الثلاثي فقط" required>
+    <input type="email" id="email" placeholder="البريد الإلكتروني" required>
+    <input type="tel" id="phone" placeholder="رقم الهاتف" required>
+    <textarea id="message" placeholder="ملاحظات أو وصف الطلب"></textarea>
+    <input type="hidden" id="appliedDiscount" name="appliedDiscount" value="">
+    <button type="submit">إرسال على WhatsApp</button>
+    <div class="form-footer">تم الإنشاء من قبل كريم أحمد</div>
+  </form>
+</section>
+
+<!-- المنتجات -->
+<section id="products">
+  <h2>منتجاتنا</h2>
+  <div class="products-grid">
+    <div class="product-card">
+      <h3>موقع شخصي</h3>
+      <p>مناسب للملفات الشخصية والسير الذاتية.</p>
+      <div class="price">1500 جنيه</div>
+      <div class="discountInfo"></div>
+      <button class="orderBtn" data-target="register">اطلب الآن</button>
+    </div>
+    <div class="product-card">
+      <h3>موقع شركة</h3>
+      <p>يظهر خدمات شركتك بشكل احترافي.</p>
+      <div class="price">3000 جنيه</div>
+      <div class="discountInfo"></div>
+      <button class="orderBtn" data-target="register">اطلب الآن</button>
+    </div>
+    <div class="product-card">
+      <h3>متجر إلكتروني</h3>
+      <p>بيع منتجاتك أونلاين مع سلة دفع.</p>
+      <div class="price">5000 جنيه</div>
+      <div class="discountInfo"></div>
+      <button class="orderBtn" data-target="register">اطلب الآن</button>
+    </div>
+    <div class="product-card">
+      <h3>مدونة</h3>
+      <p>مشاركة المقالات والأخبار بسهولة.</p>
+      <div class="price">2000 جنيه</div>
+      <div class="discountInfo"></div>
+      <button class="orderBtn" data-target="register">اطلب الآن</button>
+    </div>
+  </div>
+</section>
+
+<!-- الاختيارات -->
+<section id="options">
+  <h2>اختيارات الموقع</h2>
+  <label>نوع الموقع:</label>
+  <select id="siteType">
+    <option>موقع شخصي</option><option>متجر إلكتروني</option>
+    <option>موقع شركة</option><option>مدونة شخصية</option>
+  </select>
+  <label>مجال الموقع:</label>
+  <select id="siteField">
+    <option>تعليمي</option><option>تجاري</option>
+    <option>خدمات</option><option>تقني</option>
+  </select>
+</section>
+
+<!-- عني -->
+<section id="about">
+  <h2>عنّي</h2>
+  <p>مصمم ومطور مواقع محترف يسعى لتقديم حلول رقمية مبتكرة وجذابة. يمتلك خبرة واسعة في بناء مواقع احترافية وسهلة الاستخدام مع التركيز على تجربة المستخدم.</p>
+</section>
+
+<footer>© جميع الحقوق محفوظة لموقع کَهَرِيمُۆفِيتش</footer>
+
+<!-- نافذة الهدايا -->
+<div id="promoPopup">
+  <div id="promoPopupContent">
+    <h2>🎁 لديك هدية! اضغط على الهدية لمعرفة حظك</h2>
+    <button id="openGift">🎁</button>
+    <p id="discountMsg"></p>
+  </div>
+</div>
+
+<script>
+// التبويبات
+function openTab(id){
+  document.querySelectorAll("section").forEach(s => s.classList.remove("active"));
+  const sec = document.getElementById(id);
+  if(sec) sec.classList.add("active");
+  window.scrollTo({top: sec.offsetTop-20, behavior:"smooth"});
+}
+document.querySelectorAll(".tab").forEach(tab => {
+  tab.addEventListener("click", () => {
+    const target = tab.getAttribute("data-tab");
+    openTab(target);
+  });
+});
+
+// زرار اطلب الآن
+document.querySelectorAll(".orderBtn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const target = btn.getAttribute("data-target");
+    openTab(target);
+    document.getElementById("name").scrollIntoView({behavior:"smooth"});
+  });
+});
+
+// نافذة الهدايا وخصم المنتجات
+const promoPopup = document.getElementById("promoPopup");
+const openGift = document.getElementById("openGift");
+const discountMsg = document.getElementById("discountMsg");
+let currentDiscount = 0;
+
+openGift.addEventListener("click", () => {
+  const discounts = [10,15,20];
+  currentDiscount = discounts[Math.floor(Math.random()*discounts.length)];
+  discountMsg.innerText = `لقد حصلت على خصم ${currentDiscount}%!`;
+  
+  // تطبيق الخصم على المنتجات
+  document.querySelectorAll(".product-card").forEach(card => {
+    const priceEl = card.querySelector(".price");
+    const original = parseInt(priceEl.innerText.replace(/\D/g,''));
+    const newPrice = Math.ceil(original * (1 - currentDiscount/100));
+    priceEl.innerText = newPrice + " جنيه";
+    const discountInfo = card.querySelector(".discountInfo");
+    discountInfo.innerText = `لقد تم خصم ${currentDiscount}%`;
+  });
+  
+  // تحديث حقل الخصم في الفورمة
+  document.getElementById("appliedDiscount").value = currentDiscount;
+  
+  setTimeout(()=>{promoPopup.style.display="none";},1500);
+});
+
+// WhatsApp إرسال
+document.getElementById("orderForm").addEventListener("submit", e=>{
+  e.preventDefault();
+  const name=document.getElementById("name").value;
+  const email=document.getElementById("email").value;
+  const phone=document.getElementById("phone").value;
+  const msg=document.getElementById("message").value;
+  const siteType=document.getElementById("siteType").value;
+  const siteField=document.getElementById("siteField").value;
+  const discount = document.getElementById("appliedDiscount").value;
+  const text=`الاسم: ${name}\nالبريد: ${email}\nالهاتف: ${phone}\nالرسالة: ${msg}\nنوع الموقع: ${siteType}\nمجال: ${siteField}\nالخصم: ${discount}%`;
+  window.open(`https://wa.me/201557721485?text=${encodeURIComponent(text)}`,"_blank");
+});
+</script>
+
+</body>
+</html>
